@@ -6,21 +6,21 @@ streak () {
     if [ $result -eq 0 ]
     then
         time=$(( time - one_day ))
-        commits_on_time
+        commits_on $time
     fi
 
-    while [ $result -gt 0]
+    while [ $result -gt 0 ]
     do 
         current=$(( current + 1))
-        time= $(( time - one_day))
-        commits_on_$time
+        time=$(( time - one_day))
+        commits_on $time
     done
 
     longest=0
     run=0
     time=$(date -d  "$first 12:00" +%s)
 
-    while [ $time -le $today]
+    while [ $time -le $today ]
     do
         commits_on $time
         if [ $result -gt 0 ]
@@ -30,7 +30,7 @@ streak () {
             run=0
         fi
 
-        if [run -gt $longest]
+        if [ $run -gt $longest ]
         then
             longest=$run
         fi

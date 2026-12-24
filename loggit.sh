@@ -4,9 +4,9 @@ cmd=$1
 dir=$(dirname "$0")
 
 command=$1
-days=${2: -3650}
+days=${2:-3650}
 
-if ! git rev-parse --verift HEAD > /dev/null 2>&1
+if ! git rev-parse --verify HEAD > /dev/null 2>&1
     then 
         echo "i dont see any commits bro"
         exit 1
@@ -20,7 +20,7 @@ source "$dir/graph.sh"
 if [ "$cmd" = "journal" ]
 then
     journal
-elif [ "$cmd" = "streak"]
+elif [ "$cmd" = "streak" ]
 then
     count_commits
     streak
